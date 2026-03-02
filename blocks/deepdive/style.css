@@ -1,0 +1,183 @@
+/* ============================================================
+   Flowly Deep Dive Block – style.css
+   Four-card grid with heading and legal footnote.
+   ============================================================ */
+
+/* Override WP layout: prevent 100vw overflow causing horizontal scroll */
+section.flowly-deepdive,
+.wp-block-child-flowly-deepdive,
+section.flowly-deepdive.alignfull,
+.wp-block-child-flowly-deepdive.alignfull {
+    max-width: 100% !important;
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    box-sizing: border-box;
+}
+
+.flowly-deepdive {
+    width: 100%;
+    background: #ffffff;
+    padding: 4.5rem 2rem 3.5rem;
+    overflow-x: clip;
+}
+
+.flowly-deepdive-inner {
+    max-width: 1187px;
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.flowly-deepdive-heading {
+    font-family: Inter, sans-serif;
+    font-weight: 700;
+    font-style: normal;
+    font-size: 36px;
+    line-height: 100%;
+    letter-spacing: 0;
+    text-align: center;
+    margin: 0 0 3rem 0;
+    color: #1a1a1a;
+}
+
+.flowly-deepdive-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+}
+
+.flowly-deepdive-card {
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+}
+
+.flowly-deepdive-card-image {
+    margin: 0;
+    aspect-ratio: 278 / 457;
+    overflow: hidden;
+}
+
+.flowly-deepdive-card-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.flowly-deepdive-card-body {
+    padding: 1.5rem 0 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 240px;
+}
+
+/* Category label – Inter 400, 15px */
+.flowly-deepdive-card-label {
+    font-family: Inter, sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 15px;
+    line-height: 100%;
+    letter-spacing: 0;
+    color: #000000;
+    margin: 0 0 1rem 0;
+}
+
+/* Card title – Inter 700, 24px */
+.flowly-deepdive-card-title {
+    font-family: Inter, sans-serif;
+    font-weight: 700;
+    font-style: normal;
+    font-size: 24px;
+    line-height: 100%;
+    letter-spacing: 0;
+    color: #000000;
+    margin: 0;
+}
+
+/* Read more link */
+.flowly-deepdive-card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: Inter, sans-serif;
+    font-weight: 700;
+    font-style: normal;
+    font-size: 20px;
+    line-height: 100%;
+    letter-spacing: 0;
+    color: #000000;
+    text-decoration: none;
+    margin-top: auto;
+    padding-top: 2.5rem;
+}
+
+.flowly-deepdive-card-link:hover .flowly-deepdive-card-arrow {
+    transform: translateX(2px);
+}
+
+.flowly-deepdive-card-arrow {
+    width: 22px;
+    height: 22px;
+    border: 3px solid #1a1a1a;
+    border-radius: 50%;
+    position: relative;
+    display: inline-block;
+    transition: transform 0.2s ease;
+}
+
+.flowly-deepdive-card-arrow::before {
+    content: "";
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-top: 3px solid #1a1a1a;
+    border-right: 3px solid #1a1a1a;
+    transform: rotate(45deg);
+    top: 5px;
+    left: 7px;
+}
+
+.flowly-deepdive-card-arrow::after {
+    content: "";
+    position: absolute;
+    width: 8px;
+    height: 3px;
+    background: #1a1a1a;
+    top: 9px;
+    left: 5px;
+}
+
+/* Footnote – Inter 400, 15px, 100% line-height */
+.flowly-deepdive-footnote {
+    margin: 4.5rem 0 0 0;
+    font-family: Inter, sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 15px;
+    line-height: 100%;
+    letter-spacing: 0;
+    color: #000000;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .flowly-deepdive-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .flowly-deepdive {
+        padding: 3rem 1.5rem 3rem;
+    }
+
+    .flowly-deepdive-grid {
+        grid-template-columns: 1fr;
+        row-gap: 2.5rem;
+    }
+}
+

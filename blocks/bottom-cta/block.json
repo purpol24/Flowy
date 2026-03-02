@@ -1,0 +1,46 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "child-flowly/bottom-cta",
+  "version": "1.0.0",
+  "title": "Flowly Bottom CTA",
+  "category": "design",
+  "description": "Bottom call-to-action section with animated teal background.",
+  "keywords": [
+    "cta",
+    "footer",
+    "flowly"
+  ],
+  "textdomain": "child-flowly",
+  "style": "file:./style.css",
+  "render": "file:./render.php",
+  "supports": {
+    "html": false,
+    "align": [
+      "full",
+      "wide"
+    ]
+  },
+  "attributes": {
+    "heading": {
+      "type": "string",
+      "default": "See everything you can achieve in Flowly."
+    },
+    "primaryLabel": {
+      "type": "string",
+      "default": "GET STARTED FREE"
+    },
+    "primaryUrl": {
+      "type": "string",
+      "default": "#"
+    },
+    "secondaryLabel": {
+      "type": "string",
+      "default": "SEE PRICING"
+    },
+    "secondaryUrl": {
+      "type": "string",
+      "default": "#"
+    }
+  }
+}

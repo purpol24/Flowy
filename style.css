@@ -1,0 +1,62 @@
+/*
+Theme Name: child-flowly
+Theme URI: 
+Author: 
+Author URI: 
+Description: 
+Requires at least: 6.9
+Tested up to: 6.9
+Requires PHP: 5.7
+Version: 
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Template: twentytwentyfive
+Text Domain: child-flowly
+Tags: 
+*/
+
+/* Prevent horizontal scroll */
+html,
+body {
+    overflow-x: hidden;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+* {
+    box-sizing: inherit;
+}
+
+/* Fix: alignfull blocks use 100vw which overflows when vertical scrollbar is present. */
+.alignfull,
+.flowly-header.alignfull,
+.wp-block-child-flowly-hero.alignfull,
+.wp-block-child-flowly-showcase.alignfull,
+.wp-block-child-flowly-stats.alignfull,
+.wp-block-child-flowly-deepdive.alignfull,
+.wp-block-child-flowly-bottom-cta.alignfull {
+    max-width: 100% !important;
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+
+/* Hard-clip the main WP site wrapper */
+.wp-site-blocks {
+    overflow-x: hidden;
+    width: 100%;
+    max-width: 100%;
+}
+
+/* Clip each block section so wide pseudo-elements / children never escape */
+.flowly-hero,
+.flowly-showcase,
+.flowly-stats,
+.flowly-deepdive,
+.flowly-bottom-cta {
+    overflow: clip;
+    width: 100%;
+    max-width: 100%;
+}
+
+/* Footer styles → assets/css/footer-part.css */

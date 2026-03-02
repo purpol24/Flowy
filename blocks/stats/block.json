@@ -1,0 +1,24 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "child-flowly/stats",
+    "version": "1.0.0",
+    "title": "Flowly Stats",
+    "category": "design",
+    "description": "Stats and recognition section with G2 icons.",
+    "keywords": [
+        "stats",
+        "recognition",
+        "flowly"
+    ],
+    "textdomain": "child-flowly",
+    "style": "file:./style.css",
+    "render": "file:./render.php",
+    "supports": {
+        "html": false,
+        "align": [
+            "full",
+            "wide"
+        ]
+    }
+}

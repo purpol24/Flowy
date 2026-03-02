@@ -1,0 +1,251 @@
+/* ==========================================================================
+   Flowly Footer
+   ========================================================================== */
+
+.flowly-footer {
+	background-color: #ffffff;
+	padding: 72px 0;
+	font-family: Inter, sans-serif;
+}
+
+.flowly-footer-box {
+	max-width: 1187px;
+	width: 100%;
+	margin: 0 auto;
+	padding: 0 !important;
+	box-sizing: border-box;
+	background-color: #ffffff;
+}
+
+/* Strip WP layout padding from the footer wrapper */
+footer.flowly-footer,
+.flowly-footer.wp-block-group,
+.flowly-footer.is-layout-constrained,
+.flowly-footer.is-layout-flow,
+.flowly-footer.has-global-padding {
+	padding-left: 0 !important;
+	padding-right: 0 !important;
+}
+
+/* Kill WP padding on the direct wrapper only */
+.flowly-footer > .flowly-footer-box {
+	padding-left: 0 !important;
+	padding-right: 0 !important;
+}
+
+/* ---- Top bar: Change Region + Social icons ---- */
+
+.flowly-footer-top {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding-bottom: 16px;
+	margin-bottom: 24px;
+	border-bottom: 1px solid #000000;
+}
+
+.flowly-footer-region {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.flowly-footer-region .flowly-footer-region-icon,
+.flowly-footer-region img.flowly-footer-region-icon {
+	width: 43px !important;
+	height: 43px !important;
+	max-width: 43px !important;
+	max-height: 43px !important;
+	min-width: 43px !important;
+	min-height: 43px !important;
+	display: block !important;
+	object-fit: contain;
+	flex-shrink: 0;
+	align-self: center;
+}
+
+.flowly-footer-region-button {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	padding: 0;
+	margin: 0;
+	border: 0;
+	outline: none;
+	appearance: none;
+	-webkit-appearance: none;
+	background-color: transparent;
+	box-shadow: none;
+	font-family: Inter, sans-serif;
+	font-weight: 400;
+	font-style: normal;
+	font-size: 20px;
+	line-height: 1;
+	letter-spacing: 0;
+	cursor: pointer;
+}
+
+.flowly-footer-region-button::after {
+	content: "";
+	width: 8px;
+	height: 8px;
+	border-right: 3px solid currentColor;
+	border-bottom: 3px solid currentColor;
+	transform: rotate(45deg) translateY(-2px);
+	transform-origin: center;
+}
+
+/* ---- Social icons (background-image approach avoids img height:auto override) ---- */
+
+.flowly-footer-socials {
+	display: flex;
+	align-items: flex-end;
+	gap: 24px;
+	height: 43px;
+}
+
+.flowly-footer-social {
+	display: block;
+	width: 43px !important;
+	height: 43px !important;
+	min-width: 43px !important;
+	min-height: 43px !important;
+	max-width: 43px !important;
+	max-height: 43px !important;
+	flex-shrink: 0;
+	align-self: flex-end;
+	border-radius: 8px;
+	background-size: 100% 100%;
+	background-position: center;
+	background-repeat: no-repeat;
+	text-decoration: none;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+
+.flowly-footer-social--fb {
+	background-image: url('/wp-content/themes/child-flowly/assets/images/fb.webp');
+}
+
+.flowly-footer-social--ig {
+	background-image: url('/wp-content/themes/child-flowly/assets/images/ig.webp');
+}
+
+.flowly-footer-social--tw {
+	background-image: url('/wp-content/themes/child-flowly/assets/images/twitter.webp');
+}
+
+.flowly-footer-social--li {
+	background-image: url('/wp-content/themes/child-flowly/assets/images/linkedin.webp');
+}
+
+/* ---- Nav box (bordered container) ---- */
+
+.flowly-footer-nav-box {
+	padding: 32px 40px 40px;
+	box-sizing: border-box;
+	overflow-x: clip;
+}
+
+/* ---- Logo ---- */
+
+.flowly-footer-logo-col {
+	display: flex;
+	align-items: flex-start;
+	flex-shrink: 0;
+}
+
+.flowly-footer-logo {
+	width: 91px;
+	height: 92px;
+	display: block;
+	object-fit: contain;
+}
+
+/* ---- Nav columns ---- */
+
+.flowly-footer-inner {
+	display: flex;
+	flex-wrap: nowrap;
+	justify-content: space-between;
+	gap: 20px;
+}
+
+.flowly-footer-column {
+	flex-shrink: 1;
+	min-width: 0;
+}
+
+.flowly-footer-heading,
+.flowly-footer-subheading {
+	font-family: Inter, sans-serif;
+	font-weight: 700;
+	font-style: normal;
+	font-size: 15px;
+	line-height: 1;
+	letter-spacing: 0;
+	margin: 0 0 16px;
+}
+
+.flowly-footer-subheading {
+	margin-top: 32px;
+}
+
+.flowly-footer-link {
+	font-family: Inter, sans-serif;
+	font-weight: 400;
+	font-style: normal;
+	font-size: 15px;
+	line-height: 1;
+	letter-spacing: 0;
+	margin: 0 0 10px;
+}
+
+.flowly-footer-link:last-child {
+	margin-bottom: 0;
+}
+
+.flowly-footer-link a {
+	color: #000000;
+	text-decoration: none;
+}
+
+.flowly-footer-link a:hover,
+.flowly-footer-link a:focus-visible {
+	text-decoration: underline;
+}
+
+/* ---- Responsive ---- */
+
+@media (max-width: 1200px) {
+	.flowly-footer-nav-box {
+		padding-inline: 24px;
+	}
+
+	.flowly-footer-inner {
+		gap: 16px;
+	}
+}
+
+@media (max-width: 900px) {
+	.flowly-footer-inner {
+		flex-wrap: wrap;
+		gap: 32px;
+	}
+
+	.flowly-footer-column {
+		flex-basis: calc(50% - 16px);
+	}
+}
+
+@media (max-width: 600px) {
+	.flowly-footer-top {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 16px;
+	}
+
+	.flowly-footer-inner {
+		flex-direction: column;
+	}
+}

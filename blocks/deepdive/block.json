@@ -1,0 +1,53 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "child-flowly/deepdive",
+  "version": "1.0.0",
+  "title": "Flowly Deep Dive",
+  "category": "design",
+  "description": "Four-card deep dive content section with legal footnote.",
+  "keywords": [
+    "deepdive",
+    "content",
+    "flowly"
+  ],
+  "textdomain": "child-flowly",
+  "style": "file:./style.css",
+  "render": "file:./render.php",
+  "supports": {
+    "html": false,
+    "align": [
+      "full",
+      "wide"
+    ]
+  },
+  "attributes": {
+    "heading": { "type": "string", "default": "Your Flowly deep dive starts here." },
+
+    "card1Image": { "type": "string", "default": "" },
+    "card1ImageAlt": { "type": "string", "default": "" },
+    "card1Label": { "type": "string", "default": "" },
+    "card1Title": { "type": "string", "default": "" },
+    "card1LinkUrl": { "type": "string", "default": "" },
+
+    "card2Image": { "type": "string", "default": "" },
+    "card2ImageAlt": { "type": "string", "default": "" },
+    "card2Label": { "type": "string", "default": "" },
+    "card2Title": { "type": "string", "default": "" },
+    "card2LinkUrl": { "type": "string", "default": "" },
+
+    "card3Image": { "type": "string", "default": "" },
+    "card3ImageAlt": { "type": "string", "default": "" },
+    "card3Label": { "type": "string", "default": "" },
+    "card3Title": { "type": "string", "default": "" },
+    "card3LinkUrl": { "type": "string", "default": "" },
+
+    "card4Image": { "type": "string", "default": "" },
+    "card4ImageAlt": { "type": "string", "default": "" },
+    "card4Label": { "type": "string", "default": "" },
+    "card4Title": { "type": "string", "default": "" },
+    "card4LinkUrl": { "type": "string", "default": "" },
+
+    "footnoteText": { "type": "string", "default": "" }
+  }
+}

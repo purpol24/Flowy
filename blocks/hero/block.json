@@ -1,0 +1,30 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "child-flowly/hero",
+    "version": "1.0.0",
+    "title": "Flowly Hero",
+    "category": "design",
+    "description": "Full-width hero section with an animated sliding H1 heading.",
+    "keywords": [
+        "hero",
+        "heading",
+        "slider",
+        "flowly"
+    ],
+    "textdomain": "child-flowly",
+    "style": "file:./style.css",
+    "render": "file:./render.php",
+    "supports": {
+        "html": false,
+        "align": [
+            "full"
+        ]
+    },
+    "attributes": {
+        "align": {
+            "type": "string",
+            "default": "full"
+        }
+    }
+}

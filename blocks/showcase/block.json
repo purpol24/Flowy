@@ -1,0 +1,25 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "child-flowly/showcase",
+    "version": "1.0.0",
+    "title": "Flowly Showcase",
+    "category": "design",
+    "description": "Four-image gallery with hover-to-expand effect.",
+    "keywords": [
+        "showcase",
+        "gallery",
+        "images",
+        "flowly"
+    ],
+    "textdomain": "child-flowly",
+    "style": "file:./style.css",
+    "render": "file:./render.php",
+    "supports": {
+        "html": false,
+        "align": [
+            "full",
+            "wide"
+        ]
+    }
+}

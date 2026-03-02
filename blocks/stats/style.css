@@ -1,0 +1,220 @@
+/* ============================================================
+   Flowly Stats Block – style.css
+   Stats left, recognition + icons right.
+   ============================================================ */
+
+/* Override WP alignfull: prevent 100vw overflow causing horizontal scroll */
+section.flowly-stats.alignfull,
+.wp-block-child-flowly-stats.alignfull {
+	max-width: 100% !important;
+	width: 100% !important;
+	margin-left: 0 !important;
+	margin-right: 0 !important;
+	box-sizing: border-box;
+}
+
+.flowly-stats {
+	width: 100%;
+	padding: 6rem 2rem;
+	background: #fff;
+	overflow-x: clip;
+}
+
+.flowly-stats-inner {
+	max-width: 1100px;
+	margin-left: auto;
+	margin-right: auto;
+	width: 100%;
+	box-sizing: border-box;
+}
+
+/* Main heading – h1, 36px */
+.flowly-stats-h1 {
+	font-family: Inter, sans-serif;
+	font-weight: 700;
+	font-style: normal;
+	font-size: 36px;
+	line-height: 100%;
+	letter-spacing: 0;
+	text-align: center;
+	margin: 0 0 4rem 0;
+	color: #1a1a1a;
+}
+
+/* Two-column layout – substantial gap each side of divider */
+.flowly-stats-content {
+	display: flex;
+	gap: 6rem;
+	align-items: flex-start;
+	justify-content: center;
+	max-width: 100%;
+}
+
+.flowly-stats-left {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	gap: 6.5rem;
+	align-items: flex-start;
+}
+
+.flowly-stats-item {
+	display: flex;
+	flex-direction: row;
+	align-items: baseline;
+	text-align: left;
+	gap: 0.75rem;
+}
+
+/* Numbers – 30px bold, on left */
+.flowly-stats-number {
+	font-family: Inter, sans-serif;
+	font-weight: 700;
+	font-style: normal;
+	font-size: 30px;
+	line-height: 100%;
+	letter-spacing: 0;
+	text-align: left;
+	color: #1a1a1a;
+	white-space: nowrap;
+}
+
+/* Labels – 18px regular, same line */
+.flowly-stats-label {
+	font-family: Inter, sans-serif;
+	font-weight: 400;
+	font-style: normal;
+	font-size: 18px;
+	line-height: 100%;
+	letter-spacing: 0;
+	text-align: left;
+	color: #1a1a1a;
+}
+
+/* Vertical divider – 1px thick, stretches to match column height */
+.flowly-stats-divider {
+	width: 2px;
+	min-height: 600px;
+	background: #333;
+	flex-shrink: 0;
+	align-self: stretch;
+}
+
+.flowly-stats-right {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	text-align: left;
+	gap: 1.5rem;
+}
+
+/* Subtitle – 22px bold */
+.flowly-stats-subtitle {
+	font-family: Inter, sans-serif;
+	font-weight: 700;
+	font-style: normal;
+	font-size: 22px;
+	line-height: 100%;
+	letter-spacing: 0;
+	text-align: left;
+	margin: 0;
+	color: #1a1a1a;
+}
+
+/* Description – 18px regular */
+.flowly-stats-desc {
+	font-family: Inter, sans-serif;
+	font-weight: 400;
+	font-style: normal;
+	font-size: 18px;
+	line-height: 100%;
+	letter-spacing: 0;
+	text-align: left;
+	margin: 0;
+	color: #1a1a1a;
+}
+
+/* Icons grid 2x3 – 120x120px icons */
+.flowly-stats-icons {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 120px));
+	grid-auto-rows: minmax(0, 120px);
+	gap: 2rem 2rem;
+	margin-top: 3.5rem;
+	max-width: 100%;
+}
+
+.flowly-stats-icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.flowly-stats-icon img {
+	width: 100%;
+	height: 100%;
+	max-width: 120px;
+	max-height: 120px;
+	object-fit: contain;
+	display: block;
+}
+
+/* Icon hover: grow item scales when its group is hovered */
+.flowly-stats-icons[data-group-hover="1"] .flowly-stats-icon[data-group="1"].flowly-stats-icon-grow,
+.flowly-stats-icons[data-group-hover="2"] .flowly-stats-icon[data-group="2"].flowly-stats-icon-grow,
+.flowly-stats-icons[data-group-hover="3"] .flowly-stats-icon[data-group="3"].flowly-stats-icon-grow {
+	transform: scale(1.2);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+	.flowly-stats {
+		padding: 3rem 1rem;
+	}
+
+	.flowly-stats-h1 {
+		font-size: 28px;
+		margin-bottom: 2rem;
+	}
+
+	.flowly-stats-content {
+		flex-direction: column;
+		gap: 2rem;
+		max-width: 100%;
+	}
+
+	.flowly-stats-divider {
+		width: 100%;
+		height: 2px;
+		min-height: 2px;
+	}
+
+	.flowly-stats-number {
+		font-size: 26px;
+	}
+
+	.flowly-stats-label,
+	.flowly-stats-desc {
+		font-size: 16px;
+	}
+
+	.flowly-stats-subtitle {
+		font-size: 20px;
+	}
+
+	.flowly-stats-icons {
+		grid-template-columns: repeat(3, 1fr);
+		gap: 1.5rem;
+		margin-top: 2rem;
+	}
+
+	.flowly-stats-icon img {
+		width: 120px;
+		height: 120px;
+		max-width: 120px;
+		max-height: 120px;
+	}
+}

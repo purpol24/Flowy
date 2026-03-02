@@ -1,0 +1,137 @@
+/* ============================================================
+   Flowly Bottom CTA – style.css  (rewritten – zero overflow)
+   ============================================================ */
+
+/* Force block to never exceed viewport regardless of WP layout */
+.flowly-bottom-cta,
+.wp-block-child-flowly-bottom-cta,
+section.flowly-bottom-cta.alignfull,
+.wp-block-child-flowly-bottom-cta.alignfull {
+    max-width: 100% !important;
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    box-sizing: border-box !important;
+}
+
+.flowly-bottom-cta {
+    position: relative;
+    overflow: hidden;
+    background: #0090a2;
+    padding: 7rem 2rem 4.5rem;
+    min-height: 250px;
+}
+
+/* Curved white cutout at top — slides in from left, stays within bounds */
+.flowly-bottom-cta::before {
+    content: "";
+    position: absolute;
+    top: -340px;
+    left: 0;
+    width: 100%;
+    height: 440px;
+    background: #ffffff;
+    border-radius: 0 0 50% 50%;
+    transform: translateX(-100%) scaleX(1.5);
+    transition: transform 2200ms cubic-bezier(.22, .61, .36, 1);
+}
+
+.flowly-bottom-cta.has-enter-anim.is-in-view::before {
+    transform: translateX(0) scaleX(1.5);
+}
+
+/* ---------- Inner content ---------- */
+.flowly-bottom-cta-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 1187px;
+    margin: 0 auto;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: inherit;
+}
+
+.flowly-bottom-cta-heading {
+    margin: 0 0 1.75rem 0;
+    color: #ffffff;
+    font-family: Inter, sans-serif;
+    font-weight: 700;
+    font-style: normal;
+    font-size: 36px;
+    line-height: 100%;
+    letter-spacing: 0;
+    text-align: center;
+}
+
+/* ---------- Buttons ---------- */
+.flowly-bottom-cta-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.flowly-bottom-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 170px;
+    height: 40px;
+    padding: 0 14px;
+    border-radius: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    text-decoration: none;
+    text-transform: uppercase;
+    font-family: Inter, sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    font-style: normal;
+    line-height: 100%;
+    letter-spacing: 0;
+    transition: all 0.2s ease;
+}
+
+.flowly-bottom-cta-btn-primary {
+    background: #ffffff;
+    color: #0090a2;
+}
+
+.flowly-bottom-cta-btn-secondary {
+    background: transparent;
+    color: #ffffff;
+}
+
+.flowly-bottom-cta-btn-primary:hover,
+.flowly-bottom-cta-btn-primary:focus {
+    background: transparent;
+    color: #ffffff;
+}
+
+.flowly-bottom-cta-btn-secondary:hover,
+.flowly-bottom-cta-btn-secondary:focus {
+    background: #ffffff;
+    color: #0090a2;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+    .flowly-bottom-cta {
+        padding: 6rem 1rem 3rem;
+    }
+
+    .flowly-bottom-cta::before {
+        top: -80px;
+        height: 160px;
+    }
+
+    .flowly-bottom-cta-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .flowly-bottom-cta-btn {
+        width: 220px;
+    }
+}

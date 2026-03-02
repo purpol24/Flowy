@@ -1,0 +1,236 @@
+/* ==========================================================================
+   Flowly header – logo, nav, search, Sign In, Get Started
+   Override WP block layout classes (is-layout-flow, is-layout-constrained,
+   has-global-padding) that cause child overlap.
+   ========================================================================== */
+
+/* ---- Reset WP layout classes on header wrappers ---- */
+.flowly-header.is-layout-flow,
+.flowly-header.wp-block-group-is-layout-flow {
+	display: flex !important;
+}
+
+.flowly-header {
+	background-color: #fff;
+	display: flex !important;
+	align-items: center;
+	min-height: 45.12px;
+	box-sizing: border-box;
+	padding-top: 1.5rem !important;
+	overflow-x: hidden;
+}
+
+/* Constrained wrapper – kill WP's has-global-padding and constrained max-width on children */
+.flowly-header .flowly-header-constrain {
+	max-width: 1186px;
+	margin-left: auto;
+	margin-right: auto;
+	width: 100%;
+	padding-left: 0 !important;
+	padding-right: 0 !important;
+}
+
+.flowly-header .flowly-header-constrain.has-global-padding {
+	padding-left: 0 !important;
+	padding-right: 0 !important;
+}
+
+/* Remove the constrained layout max-width on direct children */
+.flowly-header .flowly-header-constrain.is-layout-constrained>* {
+	max-width: none !important;
+}
+
+/* Flex inner row */
+.flowly-header-inner {
+	display: flex !important;
+	flex-wrap: nowrap !important;
+	align-items: center !important;
+	justify-content: flex-start !important;
+	min-height: 45.12px;
+	gap: 0.75rem !important;
+	width: 100%;
+}
+
+/* Override WP is-content-justification-flex-start margin logic */
+.flowly-header-inner>* {
+	margin-left: 0 !important;
+	margin-right: 0 !important;
+}
+
+/* Push utils to far right */
+.flowly-header-inner>.flowly-header-utils {
+	margin-left: auto !important;
+}
+
+.flowly-header a {
+	color: #374151;
+	text-decoration: none;
+	font-family: Inter, sans-serif;
+}
+
+.flowly-header a:hover {
+	color: #111;
+}
+
+/* Logo – fixed size, never shrink */
+.flowly-header-logo {
+	flex-shrink: 0 !important;
+	flex-grow: 0 !important;
+	position: relative;
+	z-index: 2;
+}
+
+.flowly-header-logo .flowly-header-logo-img {
+	margin: 0;
+	line-height: 0;
+}
+
+.flowly-header-logo .flowly-header-logo-img img {
+	width: 36.82px;
+	height: 37.39px;
+	display: block;
+	object-fit: contain;
+	opacity: 1;
+	margin-left: 100px;
+}
+
+/* Center nav – single row, more space between links */
+.flowly-header-nav-wrap {
+	flex: 0 1 auto !important;
+	display: flex !important;
+	justify-content: flex-start;
+	align-items: center;
+	min-width: 0;
+	overflow: hidden;
+}
+
+.flowly-header-nav-wrap .wp-block-navigation {
+	flex-wrap: nowrap;
+	gap: 2.5rem;
+}
+
+.flowly-header-nav-wrap .wp-block-navigation-item__content,
+.flowly-header .wp-block-navigation .wp-block-navigation-item__content {
+	font-size: 20px;
+	font-weight: 400;
+	white-space: nowrap;
+	text-decoration: none;
+	position: relative;
+	padding-bottom: 2px;
+}
+
+.flowly-header-nav-wrap .wp-block-navigation-item__content::after,
+.flowly-header .wp-block-navigation .wp-block-navigation-item__content::after {
+	content: "";
+	position: absolute;
+	bottom: 0;
+	left: 0;
+	width: 0;
+	height: 2px;
+	background-color: currentColor;
+	transition: width 0.2s ease;
+}
+
+.flowly-header-nav-wrap .wp-block-navigation-item:hover .wp-block-navigation-item__content::after,
+.flowly-header .wp-block-navigation .wp-block-navigation-item:hover .wp-block-navigation-item__content::after {
+	width: 100%;
+}
+
+/* Right: Search, Sign In, Get Started – never shrink */
+.flowly-header-utils {
+	flex-shrink: 0 !important;
+	flex-grow: 0 !important;
+	position: relative;
+	z-index: 2;
+}
+
+.flowly-header-utils .wp-block-buttons {
+	display: flex;
+	align-items: center;
+	flex-wrap: nowrap;
+	gap: 1.5rem;
+}
+
+/* Search icon button – show as icon only */
+.flowly-header .flowly-icon-search .wp-block-button__link {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 2.5rem;
+	height: 2.5rem;
+	padding: 0;
+	background-color: transparent;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23374151' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.35-4.35'/%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-position: center;
+	background-size: 20px 20px;
+	color: transparent !important;
+	font-size: 0;
+	border: none;
+	border-radius: 0;
+}
+
+.flowly-header .flowly-icon-search .wp-block-button__link:hover {
+	opacity: 0.8;
+}
+
+/* Sign In – link style, no button look */
+.flowly-header .flowly-sign-in.is-style-link .wp-block-button__link,
+.flowly-header .flowly-sign-in .wp-block-button__link {
+	background: none !important;
+	border: none !important;
+	color: #374151 !important;
+	font-weight: 400;
+	padding: 0.25rem 0;
+}
+
+.flowly-header .flowly-sign-in .wp-block-button__link:hover {
+	color: #111 !important;
+}
+
+/* Get Started button – matches header height */
+.flowly-header .flowly-get-started .wp-block-button__link {
+	width: auto;
+	height: 45.12px;
+	padding: 0 1.25rem;
+	white-space: nowrap;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 8px;
+	background: #0090A2;
+	color: #fff !important;
+	font-family: Inter, sans-serif;
+	font-weight: 700;
+	font-size: 15px;
+	letter-spacing: 0.02em;
+	opacity: 1;
+	border: none;
+	text-decoration: none;
+	transition: background 0.2s ease, opacity 0.2s ease;
+}
+
+.flowly-header .flowly-get-started .wp-block-button__link:hover {
+	background: #007a8a;
+	color: #fff !important;
+}
+
+/* Mobile: stack or simplify */
+@media (max-width: 781px) {
+	.flowly-header-inner {
+		flex-wrap: wrap !important;
+	}
+
+	.flowly-header-nav-wrap {
+		order: 3;
+		width: 100%;
+		justify-content: flex-start;
+	}
+
+	.flowly-header .flowly-get-started .wp-block-button__link {
+		width: auto;
+		min-width: 120px;
+		padding-left: 1.25rem;
+		padding-right: 1.25rem;
+	}
+}

@@ -1,0 +1,359 @@
+/* ============================================================
+   Flowly Hero Block – style.css
+   ============================================================ */
+
+/* Override WP alignfull: prevent 100vw overflow causing horizontal scroll */
+section.flowly-hero.alignfull,
+.wp-block-child-flowly-hero.alignfull {
+    max-width: 100% !important;
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    box-sizing: border-box;
+}
+
+/* ---------- Section wrapper ---------- */
+.flowly-hero {
+    width: 100%;
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+    background: #fff;
+    overflow: hidden;
+    /* prevents horizontal scroll from 120% wide background curve */
+}
+
+/* ---------- Constrained inner ---------- */
+.flowly-hero-inner {
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+}
+
+/* ---------- H1 ---------- */
+/* H1 typography — set explicitly as theme.json elements don't cascade into custom blocks */
+.flowly-hero-h1 {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: baseline;
+    /* align text to the exact same baseline instead of centering bounding boxes */
+    gap: 0 0.3em;
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-style: normal;
+    font-size: 48px;
+    line-height: 1.2;
+    /* line-height 100% physically clips descenders like 'g' in overflow:hidden */
+    letter-spacing: 0;
+    text-align: center;
+    margin: 0;
+    padding-left: 50px;
+}
+
+/* Static word: "Work" */
+.flowly-hero-static {
+    display: inline-block;
+}
+
+/* ---------- Slide container ---------- */
+.flowly-hero-slide-wrap {
+    display: inline-block;
+    position: relative;
+    overflow: hidden;
+    vertical-align: baseline;
+    /* keep aligned with flex baseline */
+    flex-shrink: 0;
+    /*
+     * Height is driven by the sizer span inside.
+     * Width is also driven by the sizer span.
+     * No JS measurement needed.
+     */
+}
+
+/* ---------- Sizer: invisible, reserves space ---------- */
+.flowly-hero-sizer {
+    display: block;
+    visibility: hidden;
+    white-space: nowrap;
+    color: #0d0d0d;
+    pointer-events: none;
+    user-select: none;
+    padding-right: 0.4em;
+    /* avoid horizontal clipping on italic/bold trailing characters */
+    padding-bottom: 0.15em;
+    /* avoid vertical clipping on descenders like 'g' */
+}
+
+/* ---------- Slides: all position:absolute, stacked on top of sizer ---------- */
+.flowly-hero-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    white-space: nowrap;
+    text-align: left;
+    color: #0d0d0d;
+    /* Start below, out of view */
+    transform: translateY(100%);
+    opacity: 0;
+    transition:
+        transform 0.55s cubic-bezier(0.4, 0, 0.2, 1),
+        opacity 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Green accent word */
+.flowly-hero-accent {
+    color: #22c55e;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+    .flowly-hero {
+        padding-top: 3rem;
+        padding-bottom: 3rem;
+    }
+
+    .flowly-hero-h1 {
+        font-size: clamp(1.75rem, 8vw, 2.75rem);
+    }
+}
+
+/* ---------- Subtitle ---------- */
+.flowly-hero-subtitle {
+    font-family: 'Inter', sans-serif;
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 100%;
+    color: #1a1a1a;
+    text-align: center;
+    margin-top: 1.25rem;
+    letter-spacing: 0;
+}
+
+/* ---------- Buttons ---------- */
+.flowly-hero-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+}
+
+.flowly-button {
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 100%;
+    letter-spacing: 0;
+    text-decoration: none;
+    text-align: center;
+    border-radius: 4px;
+    padding: 1.25rem 2rem;
+    transition: all 0.2s ease-in-out;
+    display: inline-block;
+}
+
+/* Primary Button (Teal) */
+.flowly-button-primary {
+    background-color: #008f9c;
+    /* approximated from screenshot */
+    color: #ffffff;
+    border: 1px solid #008f9c;
+}
+
+.flowly-button-primary:hover {
+    background-color: #007a85;
+    border-color: #007a85;
+    color: #ffffff;
+}
+
+/* Outline Button (Teal Border) */
+.flowly-button-outline {
+    background-color: transparent;
+    color: #008f9c;
+    border: 1px solid #008f9c;
+}
+
+.flowly-button-outline:hover {
+    background-color: #f0fbfb;
+    /* subtle teal tint on hover */
+    color: #007a85;
+    border-color: #007a85;
+}
+
+/* Button responsive */
+@media (max-width: 600px) {
+    .flowly-hero-buttons {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .flowly-button {
+        width: 100%;
+    }
+}
+
+/* ---------- Integration Logos ---------- */
+.flowly-hero-logos {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 3rem 4rem;
+    /* vertical / horizontal gaps */
+    margin-top: 4rem;
+}
+
+.flowly-hero-logo {
+    display: block;
+    max-height: 48px;
+    /* keeps all logos at a uniform, sensible height */
+    width: auto;
+    object-fit: contain;
+}
+
+@media (max-width: 768px) {
+    .flowly-hero-logos {
+        gap: 2rem;
+        margin-top: 3rem;
+    }
+
+    .flowly-hero-logo {
+        max-height: 36px;
+    }
+}
+
+/* ---------- Main Hero Image ---------- */
+.flowly-hero-image-wrap {
+    margin: 4rem auto 0;
+    padding: 0;
+    max-width: 100%;
+    position: relative;
+    z-index: 2;
+    /* Ensures image sits on top of the background curve */
+}
+
+.flowly-hero-main-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    /* Optional: adds a slight softening to the edges */
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    /* Optional: adds depth to the screenshot */
+}
+
+/* ---------- Features Section ---------- */
+.flowly-hero-features-wrapper {
+    position: relative;
+    width: 100%;
+    margin-top: -12vw;
+    padding-top: 18vw;
+    z-index: 1;
+    overflow: hidden;
+    overflow-x: clip;
+    contain: paint;
+}
+
+/* Curved Gradient Background */
+.flowly-hero-features-wrapper::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, #BFE8D8 0%, #BFE8D8 50%, #FFFFFF 100%);
+    background-size: 120% 200%;
+    background-position: 50% 0%;
+    border-radius: 50% 50% 0 0 / 12vw 12vw 0 0;
+    z-index: -1;
+    /* Start offset to the left – slides right on is-animated */
+    transform: translateX(-8%);
+    transition: transform 2600ms cubic-bezier(.22, .61, .36, 1),
+        background-position 1.5s ease-in 0.1s;
+}
+
+.flowly-hero-features-wrapper.is-animated::before {
+    transform: translateX(0);
+    background-position: 50% 100%;
+}
+
+.flowly-hero-features-section {
+    padding-bottom: 2rem;
+    position: relative;
+}
+
+.flowly-hero-h2 {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 36px;
+    line-height: 100%;
+    color: #1a1a1a;
+    text-align: center;
+    margin: 0 0 4rem 0;
+}
+
+.flowly-hero-features {
+    display: flex;
+    justify-content: space-between;
+    /* distributes the 5 items evenly */
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 2rem;
+}
+
+.flowly-hero-feature {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1 1 120px;
+    /* Allows them to shrink/grow and wrap nicely on mobile */
+    gap: 1.5rem;
+}
+
+.flowly-hero-feature-gif {
+    display: block;
+    max-width: 80px;
+    /* Approximate size based on screenshot proportion */
+    height: auto;
+    object-fit: contain;
+}
+
+.flowly-hero-feature-label {
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    font-size: 15px;
+    line-height: 100%;
+    letter-spacing: 0;
+    text-align: center;
+    color: #1a1a1a;
+    text-transform: uppercase;
+}
+
+@media (max-width: 768px) {
+    .flowly-hero-features-section {
+        margin-top: 4rem;
+    }
+
+    .flowly-hero-h2 {
+        font-size: 28px;
+        margin-bottom: 3rem;
+    }
+
+    .flowly-hero-features {
+        justify-content: center;
+        gap: 3rem 2rem;
+    }
+
+    .flowly-hero-feature {
+        flex: 1 1 40%;
+    }
+}
+
+@media (max-width: 480px) {
+    .flowly-hero-feature {
+        flex: 1 1 100%;
+    }
+}
